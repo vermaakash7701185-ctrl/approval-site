@@ -1,64 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>USDT Approve DApp</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-
-<!-- Ensure ethers.js loads first -->
-<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.min.js"></script>
-
-<style>
-/* Simple Pancake-style UI */
-body { margin:0; background:#f5f0ff; font-family:Arial; }
-.app { max-width:420px; margin:0 auto; padding:14px; }
-.card { background:#fff; border-radius:18px; padding:16px; box-shadow:0 8px 24px rgba(0,0,0,.08); }
-.top { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
-.btn { width:100%; padding:14px; border-radius:14px; border:none; font-size:16px; font-weight:600; cursor:pointer; }
-.connect { background:#1fc7d4; color:#fff; }
-.action { background:#7645d9; color:#fff; margin-top:10px; }
-input { width:100%; padding:14px; margin-top:10px; border-radius:14px; border:1px solid #ddd; font-size:16px; }
-.status { text-align:center; font-size:14px; margin-top:10px; color:#555; }
-</style>
+  <meta charset="UTF-8">
+  <title>My DApp</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.min.js"></script>
 </head>
-
 <body>
-<div class="app">
-  <div class="top">
-    <h3>USDT Dashboard</h3>
-    <button class="btn connect" onclick="connectWallet()">Connect</button>
-  </div>
+  <h1>Welcome to My DApp</h1>
+  <button onclick="connectWallet()">Connect Wallet</button>
+  <input id="amount" type="number" placeholder="Enter amount">
+  <button onclick="approve()">Approve</button>
+  <div id="status">Status: Not connected</div>
 
-  <div class="card">
-    <div class="token">
-      <strong>USDT</strong>
-      <span>BSC</span>
-    </div>
-    <input id="amount" type="number" placeholder="Enter USDT amount (e.g. 10)" />
-    <button class="btn action" onclick="approveUSDT()">Approve USDT</button>
-    <div class="status" id="status">Ready</div>
-  </div>
-</div>
+  <script>
+    let signer;
 
-<script>
-/* ================= CONFIG ================ */
-const USDT_ADDRESS = "0x55d398326f99059fF775485246999027B3197955"; // USDT BEP20 on BSC
-const SPENDER_ADDRESS = "0x578b86B3d51fF707a3B4E1272eFfcD03979069e1"; // Your contract as spender
-const BSC_CHAIN_ID = "0x38"; // BSC Mainnet Chain ID
+    async function connectWallet() {
+      if (window.ethereum) {
+        await window.ethereum.request({ method: 'eth_requestAccounts' });
+        const provider = new ethers.providers.Web3Provider(window.ethereum);
+        signer = provider.getSigner();
+        document.getElementById('status').innerText = 'Status: Wallet connected';
+      } else {
+        alert('Please install a Web3 wallet like MetaMask.');
+      }
+    }
 
-/* USDT Approve ABI */
-const USDT_ABI = [{
-  "inputs": [
-    { "name": "spender", "type": "address" },
-    { "name": "amount", "type": "uint256" }
-  ],
-  "name": "approve",
-  "outputs": [{ "type": "bool" }],
-  "stateMutability": "nonpayable",
-  "type": "function"
-}];
-
-let provider = null;
-let signer = null;
-
-function setStatus(message)
+    async function approve() {
+      if (!signer) {
+        alert('Connect your wallet first.');
+        return;
+      }
+      const amount = document.getElementById('amount').value;
+      // Approve logic here (add your contract interaction)
+      alert('Approved ' + amount + ' USDT!');
+    }
+  </script>
+</body>
+</html>
